@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AuthWindow</class>
+ <widget class="QWidget" name="AuthWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>260</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Xác thực người dùng – Kênh truyền thông an toàn</string>
+  </property>
+  <layout class="QVBoxLayout" name="root_layout">
+   <item>
+    <widget class="QLabel" name="title_label">
+     <property name="styleSheet">
+      <string>font-size: 16px; font-weight: bold; margin: 6px 0;</string>
+     </property>
+     <property name="text">
+      <string>ĐĂNG NHẬP / ĐĂNG KÝ</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="login_tab">
+      <attribute name="title">
+       <string>Đăng nhập</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="login_layout">
+       <item>
+        <layout class="QFormLayout" name="login_form">
+         <item row="0" column="0">
+          <widget class="QLabel" name="login_username_label">
+           <property name="text">
+            <string>Tên đăng nhập:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="login_username">
+           <property name="placeholderText">
+            <string>Nhập tên đăng nhập</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="login_password_label">
+           <property name="text">
+            <string>Mật khẩu:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="login_password">
+           <property name="echoMode">
+            <enum>QLineEdit::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Nhập mật khẩu</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="login_btn">
+         <property name="text">
+          <string>Đăng nhập</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="register_tab">
+      <attribute name="title">
+       <string>Đăng ký</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="register_layout">
+       <item>
+        <layout class="QFormLayout" name="register_form">
+         <item row="0" column="0">
+          <widget class="QLabel" name="reg_username_label">
+           <property name="text">
+            <string>Tên đăng nhập:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="reg_username">
+           <property name="placeholderText">
+            <string>Tối thiểu 3 ký tự</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="reg_password_label">
+           <property name="text">
+            <string>Mật khẩu:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="reg_password">
+           <property name="echoMode">
+            <enum>QLineEdit::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Tối thiểu 6 ký tự</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="reg_confirm_label">
+           <property name="text">
+            <string>Xác nhận:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="reg_confirm">
+           <property name="echoMode">
+            <enum>QLineEdit::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Nhập lại mật khẩu</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="reg_btn">
+         <property name="text">
+          <string>Tạo tài khoản</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

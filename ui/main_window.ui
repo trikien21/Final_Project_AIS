@@ -30,16 +30,19 @@
        <attribute name="title">
         <string>Transposition</string>
        </attribute>
+       <layout class="QVBoxLayout" name="transpositionLayout"/>
       </widget>
       <widget class="QWidget" name="tabRsa">
        <attribute name="title">
         <string>RSA</string>
        </attribute>
+       <layout class="QVBoxLayout" name="rsaLayout"/>
       </widget>
       <widget class="QWidget" name="tabEcc">
        <attribute name="title">
         <string>ECC</string>
        </attribute>
+       <layout class="QVBoxLayout" name="eccLayout"/>
       </widget>
       <widget class="QWidget" name="tabSecurity">
        <attribute name="title">

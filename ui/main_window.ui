@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Kênh truyền thông an toàn</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QTabWidget" name="tabs">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabChat">
+       <attribute name="title">
+        <string>Chat</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="chatLayout"/>
+      </widget>
+      <widget class="QWidget" name="tabTransposition">
+       <attribute name="title">
+        <string>Transposition</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tabRsa">
+       <attribute name="title">
+        <string>RSA</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tabEcc">
+       <attribute name="title">
+        <string>ECC</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tabSecurity">
+       <attribute name="title">
+        <string>Bảo mật nâng cao</string>
+       </attribute>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

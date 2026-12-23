@@ -1,5 +1,6 @@
 import socket
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
@@ -16,13 +17,11 @@ from .protocol import HOST, MAX_FILE_SIZE, PORT, recv_json, send_json
 
 
 class ChatClient:
-    def __init__(self, username: str, on_event, host: str = HOST, port: int = PORT,
-                 output_dir: str = "received_files"):
+    def __init__(self, username: str, on_event, host: str = HOST, port: int = PORT):
         self.username = username
         self.on_event = on_event
         self.host = host
         self.port = port
-        self.output_dir = output_dir
         self.sock = None
         self.session_key = None
         self.private_pem = None
@@ -72,11 +71,20 @@ class ChatClient:
             result = unpack_secure_message(self.session_key, packet, public_pem)
         else:
             try:
-                result = unpack_secure_file(self.session_key, packet, public_pem, self.output_dir)
+                result = self._unpack_file(packet, public_pem)
             except OSError as e:
-                result = {"ok": False, "warning": f"Không lưu được tệp: {e}"}
+                result = {"ok": False, "warning": f"Không đọc được tệp: {e}"}
         return {"type": packet["type"], "sender": sender, **result}
 
+    def _unpack_file(self, packet: dict, public_pem: bytes) -> dict:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            result = unpack_secure_file(self.session_key, packet, public_pem, temp_dir)
+            if result["ok"]:
+                path = Path(result.pop("file_path"))
+                result["filename"] = path.name
+                result["data"] = path.read_bytes()
+        return result
+    
     def _receive_loop(self) -> None:
         try:
             while True:
@@ -103,7 +111,7 @@ class ChatClient:
 def show(event: dict) -> None:
     kind = event["type"]
     if kind in ("chat_message", "file"):
-        content = event.get("message") or event.get("file_path") if event["ok"] else event["warning"]
+        content = event.get("message") or event.get("filename") if event["ok"] else event["warning"]
         print(f"{event['sender']}: {content}")
     else:
         print(f"[{kind}] {event.get('username') or event.get('warning', '')}")

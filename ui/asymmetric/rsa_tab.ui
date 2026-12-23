@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RsaTab</class>
+ <widget class="QWidget" name="RsaTab">
+  <property name="windowTitle">
+   <string>RsaTab</string>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <item>
+    <widget class="QGroupBox" name="grpKeys">
+     <property name="title">
+      <string>Quản lý khóa</string>
+     </property>
+     <layout class="QVBoxLayout" name="keysLayout">
+      <item>
+       <layout class="QHBoxLayout" name="keyBar">
+        <item>
+         <widget class="QLabel" name="lblParam">
+          <property name="text">
+           <string>Kích thước (bit)</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="cmbParam"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnGenerate">
+          <property name="text">
+           <string>Sinh khóa</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnLoadPublic">
+          <property name="text">
+           <string>Tải khóa công khai</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnLoadPrivate">
+          <property name="text">
+           <string>Tải khóa riêng</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnSavePublic">
+          <property name="text">
+           <string>Lưu khóa công khai</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnSavePrivate">
+          <property name="text">
+           <string>Lưu khóa riêng</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="keyTexts">
+        <item>
+         <layout class="QVBoxLayout" name="publicLayout">
+          <item>
+           <widget class="QLabel" name="lblPublic">
+            <property name="text">
+             <string>Khóa công khai (PEM)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="txtPublicKey">
+            <property name="lineWrapMode">
+             <enum>QPlainTextEdit::WidgetWidth</enum>
+            </property>
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="privateLayout">
+          <item>
+           <widget class="QLabel" name="lblPrivate">
+            <property name="text">
+             <string>Khóa riêng (PEM) - không chia sẻ</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="txtPrivateKey">
+            <property name="lineWrapMode">
+             <enum>QPlainTextEdit::WidgetWidth</enum>
+            </property>
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="grpData">
+     <property name="title">
+      <string>Dữ liệu</string>
+     </property>
+     <layout class="QVBoxLayout" name="dataLayout">
+      <item>
+       <widget class="QLabel" name="lblPlain">
+        <property name="text">
+         <string>Bản rõ / thông điệp</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPlainTextEdit" name="txtPlain">
+        <property name="lineWrapMode">
+         <enum>QPlainTextEdit::WidgetWidth</enum>
+        </property>
+        <property name="placeholderText">
+         <string>Nhập nội dung cần mã hóa hoặc ký</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="cipherBar">
+        <item>
+         <widget class="QPushButton" name="btnEncrypt">
+          <property name="text">
+           <string>Mã hóa (khóa công khai)</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnDecrypt">
+          <property name="text">
+           <string>Giải mã (khóa riêng)</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblCipher">
+        <property name="text">
+         <string>Bản mã (Base64)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPlainTextEdit" name="txtCipher">
+        <property name="lineWrapMode">
+         <enum>QPlainTextEdit::WidgetWidth</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="signBar">
+        <item>
+         <widget class="QPushButton" name="btnSign">
+          <property name="text">
+           <string>Ký (khóa riêng)</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnVerify">
+          <property name="text">
+           <string>Xác minh (khóa công khai)</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblSignature">
+        <property name="text">
+         <string>Chữ ký (Base64)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPlainTextEdit" name="txtSignature">
+        <property name="lineWrapMode">
+         <enum>QPlainTextEdit::WidgetWidth</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblStatus">
+     <property name="text">
+      <string>Sẵn sàng.</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

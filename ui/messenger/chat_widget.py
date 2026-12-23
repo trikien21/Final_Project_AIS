@@ -108,7 +108,7 @@ class ChatWidget(QWidget):
         except (OSError, ValueError) as e:
             self.write(f"Gửi tệp thất bại: {e}")
             return
-        self.write(f"Bạn đã gửi tệp: {path}")
+        self.write(f"Bạn đã gửi tệp: {Path(path).name}")
 
     def handle_event(self, event: dict) -> None:
         kind = event["type"]

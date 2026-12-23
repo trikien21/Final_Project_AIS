@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dữ liệu runtime (tài khoản mật khẩu băm sinh khi chạy)
+auth/users.json
+
+# Tài liệu & code mẫu tham khảo cục bộ (không commit lên repo nhóm)
+bmttnc-hutech-2380600715/
+ke-hoach.docx
+docs/
+
+received_files/

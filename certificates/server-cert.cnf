@@ -1,0 +1,17 @@
+[req]
+default_bits = 2048
+default_md = sha256
+prompt = no
+distinguished_name = dn
+x509_extensions = server
+
+[dn]
+O = Secure Messenger Lab
+CN = localhost
+
+[server]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:localhost,IP:127.0.0.1
+subjectKeyIdentifier = hash

@@ -1,0 +1,2 @@
+# Đọc và ghi ảnh PNG cho Lab 5, mục 5.5.4
+Pillow>=10

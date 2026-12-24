@@ -1,0 +1,45 @@
+Secure Messenger - Cau 4 - Phase 10
+2026-12-24T18:42:12.1691680+07:00
+feature/nguyentanquyen
+Git HEAD (local security files untracked): a80d5b9
+Python 3.12.16 Pillow 13.0.0
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+No broken requirements found.
+.\.venv\Scripts\python.exe -B -m unittest discover -s security/tests -v
+test_binary_multiple_blocks (test_base64.FileTests.test_binary_multiple_blocks) ... ok
+test_empty_file (test_base64.FileTests.test_empty_file) ... ok
+test_invalid_tail_does_not_leave_output (test_base64.FileTests.test_invalid_tail_does_not_leave_output) ... ok
+test_missing_source (test_base64.FileTests.test_missing_source) ... ok
+test_no_overwrite (test_base64.FileTests.test_no_overwrite) ... ok
+test_padding_across_blocks (test_base64.FileTests.test_padding_across_blocks) ... ok
+test_png (test_base64.FileTests.test_png) ... ok
+test_binary_is_not_text (test_base64.TextTests.test_binary_is_not_text) ... ok
+test_empty (test_base64.TextTests.test_empty) ... ok
+test_invalid_base64 (test_base64.TextTests.test_invalid_base64) ... ok
+test_lab5 (test_base64.TextTests.test_lab5) ... ok
+test_unicode (test_base64.TextTests.test_unicode) ... ok
+test_mismatched_key (test_certificate.CertificateTests.test_mismatched_key) ... ok
+test_missing_files (test_certificate.CertificateTests.test_missing_files) ... ok
+test_refuse_overwrite (test_certificate.CertificateTests.test_refuse_overwrite) ... ok
+test_corruption (test_lsb.LSBTests.test_corruption) ... ok
+test_empty (test_lsb.LSBTests.test_empty) ... ok
+test_exact_capacity (test_lsb.LSBTests.test_exact_capacity) ... ok
+test_excess_utf8_bytes (test_lsb.LSBTests.test_excess_utf8_bytes) ... ok
+test_invalid_image (test_lsb.LSBTests.test_invalid_image) ... ok
+test_no_message (test_lsb.LSBTests.test_no_message) ... ok
+test_no_overwrite (test_lsb.LSBTests.test_no_overwrite) ... ok
+test_output_must_be_png (test_lsb.LSBTests.test_output_must_be_png) ... ok
+test_rgba_alpha_and_rgb (test_lsb.LSBTests.test_rgba_alpha_and_rgb) ... ok
+test_round_trip (test_lsb.LSBTests.test_round_trip) ... ok
+test_tiny (test_lsb.LSBTests.test_tiny) ... ok
+test_unsupported_mode (test_lsb.LSBTests.test_unsupported_mode) ... ok
+test_context_policy (test_tls.TLSTests.test_context_policy) ... ok
+test_localhost_and_ip (test_tls.TLSTests.test_localhost_and_ip) ... ok
+test_three_parallel_connections (test_tls.TLSTests.test_three_parallel_connections) ... ok
+test_untrusted_certificate (test_tls.TLSTests.test_untrusted_certificate) ... ok
+test_wrong_hostname (test_tls.TLSTests.test_wrong_hostname) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.263s
+
+OK

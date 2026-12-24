@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SecurityWidget</class>
+ <widget class="QWidget" name="SecurityWidget">
+  <property name="windowTitle">
+   <string>Bảo mật nâng cao</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

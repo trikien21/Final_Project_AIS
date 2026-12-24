@@ -3,6 +3,7 @@ import socket
 import threading
 
 from crypto.session import DiffieHellmanPeer, decrypt_bytes, encrypt_bytes
+from security.tls_service import create_server_context, wrap_server_socket
 
 from .protocol import HOST, PORT, recv_json, send_json
 
@@ -11,6 +12,7 @@ class ChatServer:
     def __init__(self, host: str = HOST, port: int = PORT):
         self.host = host
         self.port = port
+        self.tls_context = create_server_context()
         self.clients = {}  # sock -> {"username", "session_key", "rsa_pub_pem"}
         self.lock = threading.Lock()
 
@@ -30,6 +32,7 @@ class ChatServer:
     def handle_client(self, sock, addr) -> None:
         try:
             sock.settimeout(10)
+            sock = wrap_server_socket(sock, self.tls_context)
             if not self.handshake(sock):
                 return
             sock.settimeout(None)

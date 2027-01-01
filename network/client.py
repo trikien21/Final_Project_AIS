@@ -12,6 +12,7 @@ from crypto.session import (
     unpack_secure_file,
     unpack_secure_message,
 )
+from security.tls_service import create_client_context, wrap_client_socket
 
 from .protocol import HOST, MAX_FILE_SIZE, PORT, recv_json, send_json
 
@@ -29,10 +30,12 @@ class ChatClient:
         self.peers = {}
 
     def connect(self) -> None:
+        tls_context = create_client_context()
         self.private_pem, self.public_pem = SignatureService.generate_key_pair()
         dh = DiffieHellmanPeer()
         self.sock = socket.create_connection((self.host, self.port), timeout=10)
         try:
+            self.sock = wrap_client_socket(self.sock, tls_context, self.host)
             send_json(self.sock, {
                 "type": "hello",
                 "username": self.username,
@@ -120,6 +123,7 @@ def show(event: dict) -> None:
 if __name__ == "__main__":
     client = ChatClient(sys.argv[1], show)
     client.connect()
+    print("[TLS]", client.sock.version(), client.sock.cipher()[0])
     print("Đã kết nối. Đang online:", list(client.peers))
     print("Gõ tin nhắn, /file <đường dẫn> để gửi tệp, /quit để thoát")
     try:

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TlsTab</class>
+ <widget class="QWidget" name="TlsTab">
+  <property name="windowTitle">
+   <string>SSL/TLS</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

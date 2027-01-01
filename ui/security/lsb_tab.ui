@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LsbTab</class>
+ <widget class="QWidget" name="LsbTab">
+  <property name="windowTitle">
+   <string>LSB Steganography</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

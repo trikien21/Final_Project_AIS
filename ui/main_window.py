@@ -1,12 +1,13 @@
 from pathlib import Path
 
 from PyQt5 import uic
-from PyQt5.QtWidgets import QMainWindow
+from PyQt5.QtWidgets import QMainWindow, QVBoxLayout
 
 from ui.asymmetric.ecc_tab import EccTab
 from ui.asymmetric.rsa_tab import RsaTab
 from ui.classic.transposition_tab import TranspositionTab
 from ui.messenger.chat_widget import ChatWidget
+from ui.security.security_widget import SecurityWidget
 
 
 class MainWindow(QMainWindow):
@@ -15,6 +16,8 @@ class MainWindow(QMainWindow):
         uic.loadUi(str(Path(__file__).with_name("main_window.ui")), self)
         self.chat = ChatWidget()
         self.chatLayout.addWidget(self.chat)
+        self.security_widget = SecurityWidget(self.chat)
+        QVBoxLayout(self.tabSecurity).addWidget(self.security_widget)
 
         self.transposition_tab = TranspositionTab()
         self.transpositionLayout.addWidget(self.transposition_tab)

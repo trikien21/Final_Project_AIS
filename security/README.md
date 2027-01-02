@@ -62,4 +62,22 @@ python -B -m security.base64_service decode-file $encoded $restored
 
 Kết quả mong đợi gồm 12 kiểm thử đạt, chuỗi `aHV0ZWNoIHVuaXZlcnNpdHk=`, văn bản gốc và `True` khi so sánh SHA-256 của hai tệp. Có thể thay cả hai chỗ `certificates/server.crt` bằng đường dẫn ảnh PNG và đổi tên tệp khôi phục thành `restored.png`.
 
-Giao diện do thành viên khác phụ trách.
+## Giao diện Câu 4
+
+Trong hai cửa sổ PowerShell tại thư mục gốc, chạy lần lượt `.\.venv\Scripts\python.exe -B run_server.py` và `.\.venv\Scripts\python.exe -B main.py`. Đăng nhập bằng tài khoản lab và mở **Bảo mật nâng cao**. Các phụ thuộc để chạy giao diện chính có trong `security/requirements-ui.txt`.
+
+- **Kết nối TLS** đọc phiên Chat hiện tại, hiển thị bộ mã và danh tính máy chủ. Khi Chat ngắt kết nối, thông tin cũ được xóa trong lượt làm mới tiếp theo.
+- **Giấu tin PNG** cho phép chọn ảnh, nhập tin và lưu thành ảnh mới. Bấm **Xóa nội dung** rồi **Trích xuất** để đọc lại. Gửi tệp PNG mới bằng chức năng gửi tệp của Chat.
+- **Base64** hỗ trợ chuyển đổi hai chiều cho văn bản và tệp riêng biệt. Lưu tệp đích với tên mới.
+
+## Kiểm thử và bằng chứng
+
+Chạy tại thư mục gốc, dừng server thủ công trước khi chạy kiểm thử tích hợp vì chương trình tự mở cổng 5555.
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -s security/tests -v
+.\.venv\Scripts\python.exe -B -X utf8 -m security.tests.phase12
+.\.venv\Scripts\python.exe -B -X utf8 -m security.tests.lab_capture
+```
+
+Lệnh cuối dành cho máy Windows có Npcap, Wireshark, Dumpcap và TShark trong thư mục cài đặt mặc định. Nó chỉ mở các cổng tạm trên 127.0.0.1, dùng dữ liệu mẫu và ghi ba PCAP cùng results.json vào thư mục mới dưới `evidence/wireshark/captures`. Các mẫu sai được tạo ở bên gửi. Không thay đổi cấu hình TLS của ứng dụng chính.

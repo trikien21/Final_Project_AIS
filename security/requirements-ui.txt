@@ -1,0 +1,8 @@
+# Chạy main.py cùng các thẻ hiện có và kiểm thử Câu 4
+-r requirements.txt
+PyQt5==5.15.11
+requests>=2.31,<3
+ecdsa>=0.19,<1
+Flask>=3.1,<4
+cryptography>=44,<52
+pycryptodome>=3.20
